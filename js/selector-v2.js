@@ -166,7 +166,6 @@ const photos = [
     'imagenes/IMG_7225.webp',
     'imagenes/IMG_7226.webp',
     'imagenes/IMG_7227.webp',
-    'imagenes/IMG_7228.webp',
     'imagenes/IMG_7229.webp',
     'imagenes/IMG_7230.webp',
     'imagenes/IMG_7231.webp',
@@ -231,6 +230,7 @@ const photos = [
     'imagenes/IMG_7145.webp',
     'imagenes/IMG_7169.webp',
     'imagenes/IMG_7222.webp',
+    'imagenes/IMG_7228.webp',
     'imagenes/IMG_7249.webp',
     'imagenes/IMG_7250.webp',
     'imagenes/IMG_7260.webp',
@@ -250,7 +250,7 @@ const photos = [
     'imagenes/IMG_7299.webp',
     'imagenes/IMG_7300.webp'
 ];
-const FOTOS_PRINCIPALES = 179;
+const FOTOS_PRINCIPALES = 178;
 const FOTOS_EXTRA = photos.length - FOTOS_PRINCIPALES;
 // Thumbnail helper: usa thumb/ en grid para ahorrar RAM en moviles
 function getThumbPath(fullPath) {
