@@ -39,8 +39,219 @@ async function sbRegistrarVisita(pagina = 'selector') {
 // ========================================
 // GLOBAL VARIABLES - Boda Familia Estevez
 // ========================================
-const photos = [];
-// Lista de fotos: se llena despues del evento (7 nov 2026) con generate_photos_array.py
+// Primero las fotos buenas; las ultimas FOTOS_EXTRA (pruebas de luz, flash, oscuras, movidas)
+// van en la seccion colapsada "Más fotos".
+const photos = [
+    'imagenes/IMG_7100.webp',
+    'imagenes/IMG_7101.webp',
+    'imagenes/IMG_7102.webp',
+    'imagenes/IMG_7103.webp',
+    'imagenes/IMG_7104.webp',
+    'imagenes/IMG_7105.webp',
+    'imagenes/IMG_7106.webp',
+    'imagenes/IMG_7107.webp',
+    'imagenes/IMG_7108.webp',
+    'imagenes/IMG_7109.webp',
+    'imagenes/IMG_7110.webp',
+    'imagenes/IMG_7111.webp',
+    'imagenes/IMG_7112.webp',
+    'imagenes/IMG_7113.webp',
+    'imagenes/IMG_7114.webp',
+    'imagenes/IMG_7115.webp',
+    'imagenes/IMG_7116.webp',
+    'imagenes/IMG_7117.webp',
+    'imagenes/IMG_7118.webp',
+    'imagenes/IMG_7119.webp',
+    'imagenes/IMG_7120.webp',
+    'imagenes/IMG_7121.webp',
+    'imagenes/IMG_7122.webp',
+    'imagenes/IMG_7123.webp',
+    'imagenes/IMG_7124.webp',
+    'imagenes/IMG_7125.webp',
+    'imagenes/IMG_7126.webp',
+    'imagenes/IMG_7127.webp',
+    'imagenes/IMG_7128.webp',
+    'imagenes/IMG_7129.webp',
+    'imagenes/IMG_7130.webp',
+    'imagenes/IMG_7131.webp',
+    'imagenes/IMG_7132.webp',
+    'imagenes/IMG_7133.webp',
+    'imagenes/IMG_7134.webp',
+    'imagenes/IMG_7135.webp',
+    'imagenes/IMG_7136.webp',
+    'imagenes/IMG_7137.webp',
+    'imagenes/IMG_7138.webp',
+    'imagenes/IMG_7139.webp',
+    'imagenes/IMG_7140.webp',
+    'imagenes/IMG_7141.webp',
+    'imagenes/IMG_7142.webp',
+    'imagenes/IMG_7143.webp',
+    'imagenes/IMG_7146.webp',
+    'imagenes/IMG_7147.webp',
+    'imagenes/IMG_7148.webp',
+    'imagenes/IMG_7149.webp',
+    'imagenes/IMG_7150.webp',
+    'imagenes/IMG_7151.webp',
+    'imagenes/IMG_7152.webp',
+    'imagenes/IMG_7153.webp',
+    'imagenes/IMG_7154.webp',
+    'imagenes/IMG_7155.webp',
+    'imagenes/IMG_7156.webp',
+    'imagenes/IMG_7157.webp',
+    'imagenes/IMG_7158.webp',
+    'imagenes/IMG_7159.webp',
+    'imagenes/IMG_7160.webp',
+    'imagenes/IMG_7161.webp',
+    'imagenes/IMG_7162.webp',
+    'imagenes/IMG_7163.webp',
+    'imagenes/IMG_7164.webp',
+    'imagenes/IMG_7165.webp',
+    'imagenes/IMG_7166.webp',
+    'imagenes/IMG_7167.webp',
+    'imagenes/IMG_7168.webp',
+    'imagenes/IMG_7170.webp',
+    'imagenes/IMG_7171.webp',
+    'imagenes/IMG_7172.webp',
+    'imagenes/IMG_7173.webp',
+    'imagenes/IMG_7174.webp',
+    'imagenes/IMG_7175.webp',
+    'imagenes/IMG_7176.webp',
+    'imagenes/IMG_7177.webp',
+    'imagenes/IMG_7178.webp',
+    'imagenes/IMG_7179.webp',
+    'imagenes/IMG_7180.webp',
+    'imagenes/IMG_7181.webp',
+    'imagenes/IMG_7182.webp',
+    'imagenes/IMG_7183.webp',
+    'imagenes/IMG_7184.webp',
+    'imagenes/IMG_7185.webp',
+    'imagenes/IMG_7186.webp',
+    'imagenes/IMG_7187.webp',
+    'imagenes/IMG_7188.webp',
+    'imagenes/IMG_7189.webp',
+    'imagenes/IMG_7190.webp',
+    'imagenes/IMG_7191.webp',
+    'imagenes/IMG_7192.webp',
+    'imagenes/IMG_7193.webp',
+    'imagenes/IMG_7194.webp',
+    'imagenes/IMG_7195.webp',
+    'imagenes/IMG_7196.webp',
+    'imagenes/IMG_7197.webp',
+    'imagenes/IMG_7198.webp',
+    'imagenes/IMG_7199.webp',
+    'imagenes/IMG_7200.webp',
+    'imagenes/IMG_7201.webp',
+    'imagenes/IMG_7202.webp',
+    'imagenes/IMG_7203.webp',
+    'imagenes/IMG_7204.webp',
+    'imagenes/IMG_7205.webp',
+    'imagenes/IMG_7206.webp',
+    'imagenes/IMG_7207.webp',
+    'imagenes/IMG_7208.webp',
+    'imagenes/IMG_7209.webp',
+    'imagenes/IMG_7210.webp',
+    'imagenes/IMG_7211.webp',
+    'imagenes/IMG_7212.webp',
+    'imagenes/IMG_7213.webp',
+    'imagenes/IMG_7214.webp',
+    'imagenes/IMG_7215.webp',
+    'imagenes/IMG_7216.webp',
+    'imagenes/IMG_7217.webp',
+    'imagenes/IMG_7218.webp',
+    'imagenes/IMG_7219.webp',
+    'imagenes/IMG_7220.webp',
+    'imagenes/IMG_7221.webp',
+    'imagenes/IMG_7223.webp',
+    'imagenes/IMG_7224.webp',
+    'imagenes/IMG_7225.webp',
+    'imagenes/IMG_7226.webp',
+    'imagenes/IMG_7227.webp',
+    'imagenes/IMG_7228.webp',
+    'imagenes/IMG_7229.webp',
+    'imagenes/IMG_7230.webp',
+    'imagenes/IMG_7231.webp',
+    'imagenes/IMG_7232.webp',
+    'imagenes/IMG_7233.webp',
+    'imagenes/IMG_7234.webp',
+    'imagenes/IMG_7235.webp',
+    'imagenes/IMG_7236.webp',
+    'imagenes/IMG_7237.webp',
+    'imagenes/IMG_7238.webp',
+    'imagenes/IMG_7239.webp',
+    'imagenes/IMG_7240.webp',
+    'imagenes/IMG_7241.webp',
+    'imagenes/IMG_7242.webp',
+    'imagenes/IMG_7243.webp',
+    'imagenes/IMG_7244.webp',
+    'imagenes/IMG_7245.webp',
+    'imagenes/IMG_7246.webp',
+    'imagenes/IMG_7247.webp',
+    'imagenes/IMG_7248.webp',
+    'imagenes/IMG_7251.webp',
+    'imagenes/IMG_7252.webp',
+    'imagenes/IMG_7253.webp',
+    'imagenes/IMG_7254.webp',
+    'imagenes/IMG_7255.webp',
+    'imagenes/IMG_7256.webp',
+    'imagenes/IMG_7257.webp',
+    'imagenes/IMG_7258.webp',
+    'imagenes/IMG_7259.webp',
+    'imagenes/IMG_7267.webp',
+    'imagenes/IMG_7268.webp',
+    'imagenes/IMG_7269.webp',
+    'imagenes/IMG_7270.webp',
+    'imagenes/IMG_7272.webp',
+    'imagenes/IMG_7273.webp',
+    'imagenes/IMG_7276.webp',
+    'imagenes/IMG_7277.webp',
+    'imagenes/IMG_7278.webp',
+    'imagenes/IMG_7279.webp',
+    'imagenes/IMG_7280.webp',
+    'imagenes/IMG_7281.webp',
+    'imagenes/IMG_7282.webp',
+    'imagenes/IMG_7283.webp',
+    'imagenes/IMG_7286.webp',
+    'imagenes/IMG_7287.webp',
+    'imagenes/IMG_7288.webp',
+    'imagenes/IMG_7289.webp',
+    'imagenes/IMG_7290.webp',
+    'imagenes/IMG_7291.webp',
+    'imagenes/IMG_7292.webp',
+    'imagenes/IMG_7293.webp',
+    'imagenes/IMG_7294.webp',
+    'imagenes/IMG_7295.webp',
+    'imagenes/IMG_7296.webp',
+    'imagenes/IMG_7094.webp',
+    'imagenes/IMG_7095.webp',
+    'imagenes/IMG_7096.webp',
+    'imagenes/IMG_7097.webp',
+    'imagenes/IMG_7098.webp',
+    'imagenes/IMG_7099.webp',
+    'imagenes/IMG_7144.webp',
+    'imagenes/IMG_7145.webp',
+    'imagenes/IMG_7169.webp',
+    'imagenes/IMG_7222.webp',
+    'imagenes/IMG_7249.webp',
+    'imagenes/IMG_7250.webp',
+    'imagenes/IMG_7260.webp',
+    'imagenes/IMG_7261.webp',
+    'imagenes/IMG_7262.webp',
+    'imagenes/IMG_7263.webp',
+    'imagenes/IMG_7264.webp',
+    'imagenes/IMG_7265.webp',
+    'imagenes/IMG_7266.webp',
+    'imagenes/IMG_7271.webp',
+    'imagenes/IMG_7274.webp',
+    'imagenes/IMG_7275.webp',
+    'imagenes/IMG_7284.webp',
+    'imagenes/IMG_7285.webp',
+    'imagenes/IMG_7297.webp',
+    'imagenes/IMG_7298.webp',
+    'imagenes/IMG_7299.webp',
+    'imagenes/IMG_7300.webp'
+];
+const FOTOS_PRINCIPALES = 179;
+const FOTOS_EXTRA = photos.length - FOTOS_PRINCIPALES;
 // Thumbnail helper: usa thumb/ en grid para ahorrar RAM en moviles
 function getThumbPath(fullPath) {
     return fullPath.replace('imagenes/', 'imagenes/thumb/');
@@ -321,9 +532,15 @@ function renderGallery() {
     if (!grid) return;
 
     grid.innerHTML = '';
+    const gridExtra = document.getElementById('photosGridExtra');
+    if (gridExtra) gridExtra.innerHTML = '';
+    const extraSection = document.getElementById('extraSection');
+    if (extraSection) extraSection.style.display = FOTOS_EXTRA > 0 ? '' : 'none';
+    const extraCount = document.getElementById('extraCount');
+    if (extraCount) extraCount.textContent = FOTOS_EXTRA;
 
     if (photos.length === 0) {
-        grid.innerHTML = '<div class="no-photos-message">Las fotos estarán disponibles después del evento (28 de marzo de 2026)</div>';
+        grid.innerHTML = '<div class="no-photos-message">Las fotos estarán disponibles pronto</div>';
         return;
     }
 
@@ -361,7 +578,7 @@ function renderGallery() {
         const displayNumber = `Foto ${index + 1}`;
         const mediaHTML = `
             <div class="photo-image-container">
-                <img data-src="${photo}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'/%3E" alt="${displayNumber}" class="lazy-img">
+                <img data-src="${getThumbPath(photo)}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'/%3E" alt="${displayNumber}" class="lazy-img">
             </div>
         `;
 
@@ -372,7 +589,12 @@ function renderGallery() {
         `;
 
         card.addEventListener('click', () => openModal(index));
-        grid.appendChild(card);
+        if (index >= FOTOS_PRINCIPALES && gridExtra) {
+            card.classList.add('extra-photo');
+            gridExtra.appendChild(card);
+        } else {
+            grid.appendChild(card);
+        }
     });
 
     applyFilter();
@@ -451,6 +673,9 @@ function applyFilter() {
 
         card.classList.toggle('hidden', !show);
     });
+
+    const det = document.getElementById('extraSection');
+    if (det && currentFilter !== 'all' && det.querySelector('.photo-card:not(.hidden)')) det.open = true;
 }
 
 function setFilter(filter) {

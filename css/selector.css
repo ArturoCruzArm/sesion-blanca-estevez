@@ -1220,3 +1220,12 @@ img {
     -moz-user-drag: none;
     -o-user-drag: none;
 }
+
+/* Sección colapsada de fotos extra */
+.extra-section { margin: 28px 0 70px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 16px; }
+.extra-section > summary { cursor: pointer; list-style: none; text-align: center; padding: 12px 18px; border-radius: 10px;
+  background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.3); font-weight: 700; }
+.extra-section > summary::-webkit-details-marker { display: none; }
+.extra-section > summary::before { content: '▸ '; }
+.extra-section[open] > summary::before { content: '▾ '; }
+.extra-note { text-align: center; opacity: .7; font-size: .9rem; margin: 10px 0 14px; }

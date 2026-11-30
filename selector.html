@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
-    <link rel="stylesheet" href="css/selector.css?v=1">
+    <link rel="stylesheet" href="css/selector.css?v=2">
 </head>
 <body>
     <header class="header">
@@ -46,6 +46,11 @@
         </div>
         <section class="gallery-section">
             <div class="photos-grid" id="photosGrid"></div>
+            <details class="extra-section" id="extraSection">
+                <summary>Ver más fotos (<span id="extraCount">0</span>)</summary>
+                <p class="extra-note">Tomas de prueba o con detalles de luz. Por si te interesa alguna.</p>
+                <div class="photos-grid" id="photosGridExtra"></div>
+            </details>
         </section>
     </div>
 
@@ -77,8 +82,8 @@
     </div>
     <div class="toast" id="toast"></div>
 
-    <script>window.EVENT_CONFIG = { telefono: '', nombre: 'Familia Estevez', fechaEvento: new Date(2026, 10, 16, 13, 0, 0), costoFotoAdicional: 15 };
-    <script src="js/selector-v2.js?v=2"></script>
+    <script>window.EVENT_CONFIG = { telefono: '', nombre: 'Familia Estevez', fechaEvento: new Date(2026, 10, 16, 13, 0, 0), costoFotoAdicional: 15 };</script>
+    <script src="js/selector-v2.js?v=3"></script>
     <script src="js/visitas-v2.js?v=2"></script>
     <script src="js/foro7-footer.js?v=1"></script>
 
